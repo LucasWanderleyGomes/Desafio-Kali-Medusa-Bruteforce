@@ -1,0 +1,7 @@
+admin
+123456
+password
+msfadmin
+admin123
+toor
+kalilinux
